@@ -109,6 +109,18 @@ h1,h2,h3{
   background:linear-gradient(90deg,#34d399,#10b981);
 }
 
+/* Fade on scroll */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
 /* FORM */
 form{
   margin-top:30px;
@@ -152,14 +164,14 @@ footer{
 <body>
 
 <!-- HERO / PERKENALAN -->
-<section class="hero">
+<section class="hero fade">
   <h1>Welcome to My Digital World ✦</h1>
   <p>Hi! Aku Xc Kanaeru — Web Developer, TKJ, & Joki Specialist</p>
   <a href="#order" class="btn">✦ Pesan Jasa Sekarang ✦</a>
 </section>
 
 <!-- ABOUT -->
-<section class="about">
+<section class="about fade">
   <img src="https://via.placeholder.com/220" alt="foto">
   <div>
     <h2>Tentang Saya</h2>
@@ -172,15 +184,15 @@ footer{
 <section>
   <h2>Portofolio</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card fade">
       <h3>Website Perkenalan</h3>
       <p>Membuat web profil seperti Linktree & personal branding.</p>
     </div>
-    <div class="card">
+    <div class="card fade">
       <h3>Web Store Joki</h3>
       <p>Website pemesanan joki dengan sistem form & WhatsApp otomatis.</p>
     </div>
-    <div class="card">
+    <div class="card fade">
       <h3>Project TKJ</h3>
       <p>Konfigurasi jaringan, server, dan dokumentasi laporan.</p>
     </div>
@@ -188,20 +200,20 @@ footer{
 </section>
 
 <!-- LAYANAN JOKI -->
-<section class="services">
+<section class="services fade">
   <h2>Layanan Jasa Joki</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card fade">
       <h3>Joki Tugas Web</h3>
       <p>HTML, CSS, JS, Website sekolah/kuliah</p>
       <button onclick="scrollToForm('Joki Tugas Web')">Pesan</button>
     </div>
-    <div class="card">
+    <div class="card fade">
       <h3>Joki Coding</h3>
       <p>C++, Python, JavaScript, dll</p>
       <button onclick="scrollToForm('Joki Coding')">Pesan</button>
     </div>
-    <div class="card">
+    <div class="card fade">
       <h3>Joki Laporan</h3>
       <p>PKL, Makalah, Proposal, dll</p>
       <button onclick="scrollToForm('Joki Laporan')">Pesan</button>
@@ -210,7 +222,7 @@ footer{
 </section>
 
 <!-- FORM PEMESANAN -->
-<section id="order">
+<section id="order fade">
   <h2>Form Pemesanan</h2>
 
   <form id="orderForm">
@@ -241,7 +253,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
 
   const data = Object.fromEntries(new FormData(this).entries());
 
-  fetch("ISI_URL_APPS_SCRIPT_DI_SINI", {
+  fetch("https://script.google.com/macros/s/AKfycbwhakrzZbk3rhOnQoCI3c29RTQlLHLMP44uG1kvVHn8QJqnC-FucSlA5ozGdeLx-pQ25Q/exec", {
     method: "POST",
     body: JSON.stringify(data)
   })
@@ -265,6 +277,68 @@ stars.style.pointerEvents='none';
 stars.style.background='url(https://i.ibb.co/6bQp7XH/stars.png)';
 stars.style.opacity='0.25';
 document.body.appendChild(stars);
+</script>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const appearOptions = {
+  threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add('show');
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+</script>
+
+<audio id="bgm" loop>
+  <source src="assets/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const bgm = document.getElementById("bgm");
+
+function startBGM(){
+  bgm.volume = 0.4;
+  bgm.play();
+  document.removeEventListener("click", startBGM);
+}
+
+document.addEventListener("click", startBGM);
+</script>
+
+<button id="musicBtn" style="
+position:fixed;
+bottom:20px;
+right:20px;
+padding:10px 15px;
+border:none;
+border-radius:20px;
+background:#22c55e;
+font-weight:bold;
+cursor:pointer;
+z-index:999;
+">🎵 Music</button>
+
+<script>
+const btn = document.getElementById("musicBtn");
+btn.onclick = () => {
+  if(bgm.paused){
+    bgm.play();
+    btn.innerText="🔊 Music";
+  }else{
+    bgm.pause();
+    btn.innerText="🎵 Music";
+  }
+};
 </script>
 
 </body>
