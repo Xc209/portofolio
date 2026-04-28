@@ -282,21 +282,17 @@ document.body.appendChild(stars);
 <script>
 const faders = document.querySelectorAll('.fade');
 
-const appearOptions = {
-  threshold: 0.2
-};
-
-const appearOnScroll = new IntersectionObserver(function(entries, observer){
+const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if(!entry.isIntersecting) return;
-    entry.target.classList.add('show');
-    observer.unobserve(entry.target);
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    } else {
+      entry.target.classList.remove('show');
+    }
   });
-}, appearOptions);
+}, { threshold: 0.2 });
 
-faders.forEach(fader => {
-  appearOnScroll.observe(fader);
-});
+faders.forEach(el => observer.observe(el));
 </script>
 
 <audio id="bgm" loop>
